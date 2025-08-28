@@ -17,6 +17,7 @@ const ProductListing = () => {
 
       <Header/>
 <h1>(product catalog with prices and discounts)</h1>
+
  <img src={Cold} style={{width:"500px", height:"550px", display:"flex"}} alt="" />
         <Footer/>
     </div>

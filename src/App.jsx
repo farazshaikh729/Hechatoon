@@ -7,8 +7,37 @@ import ProductListing from "./screen/customer/ProductListing";
 
 const App = () => {
   return (
-  <ProductListing/>
+
+
+
+
+
+<BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/productlisting" element={<ProductListing />} />
+      </Routes>
+    </BrowserRouter>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   );
 };
+
+
 
 export default App;

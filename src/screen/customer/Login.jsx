@@ -1,17 +1,18 @@
 import { getDatabase, ref, set } from "firebase/database";
 import React, { useState } from "react";
 import { app } from "../../firebase";
-import learning from "../../assets/img/learning.jpg"; 
+import { useNavigate } from "react-router-dom";
+import learning from "../../assets/img/learning.jpg";
 
 const db = getDatabase(app);
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  // Data save function
   const putData = () => {
-    const userId = Math.floor(Math.random() * 1000); // ✅ yahan define kiya
+    const userId = Math.floor(Math.random() * 1000);
 
     set(ref(db, "users/" + userId), {
       userid: userId,
@@ -20,8 +21,13 @@ const Login = () => {
     })
       .then(() => {
         alert("Data saved successfully!");
-        setEmail("");    // ✅ inputs clear
+
+        // ✅ Fields clear
+        setEmail("");
         setPassword("");
+
+        // ✅ Redirect after clear
+        navigate("/productlist");
       })
       .catch((error) => {
         console.error("Error Saving data ", error);
@@ -38,64 +44,70 @@ const Login = () => {
         alt=""
       />
       <h1
-        style={{ marginLeft: "700px", marginTop: "55px", color: "white" }}
+        style={{
+          marginLeft: "700px",
+          marginTop: "55px",
+          color: "white",
+        }}
       >
-        LOgin KFC
+        Login KFC
       </h1>
 
       <input
-        style={{
-          display: "block",
-          margin: "20px auto",
-          padding: "10px",
-          width: "300px",
-          textAlign: "center",
-          fontSize: "16px",
-          borderRadius: "8px",
-          border: "1px solid #ccc",
-          outline: "none",
-        }}
         placeholder="Enter email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-      />
-
-      <input
         style={{
           display: "block",
           margin: "20px auto",
           padding: "10px",
           width: "300px",
           textAlign: "center",
-          fontSize: "16px",
-          borderRadius: "8px",
-          border: "1px solid #ccc",
-          outline: "none",
         }}
+      />
+
+      <input
         placeholder="Enter Password"
         value={password}
         type="password"
         onChange={(e) => setPassword(e.target.value)}
-      />
-
-      <button
         style={{
           display: "block",
           margin: "20px auto",
           padding: "10px",
           width: "300px",
           textAlign: "center",
-          fontSize: "25px",
-          borderRadius: "8px",
-          border: "1px solid #ccc",
-          outline: "none",
-          backgroundColor: "blue",
-          color: "White",
-          fontWeight: "bold",
         }}
+      />
+
+      <button
         onClick={putData}
+        style={{
+          display: "block",
+          margin: "20px auto",
+          padding: "10px",
+          width: "300px",
+          fontSize: "25px",
+          backgroundColor: "blue",
+          color: "white",
+        }}
       >
         Login
+      </button>
+
+      <button
+        onClick={() => navigate("/signup")}
+        style={{
+          display: "block",
+          margin: "20px auto",
+          padding: "10px",
+          width: "300px",
+          fontSize: "25px",
+          backgroundColor: "blue",
+          color: "white",
+        }}
+      >
+        SignUp
       </button>
     </div>
   );
